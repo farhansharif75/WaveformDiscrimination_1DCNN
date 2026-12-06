@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "waveform-cnn"
+version = "0.1.0"
+description = "1D CNN pulse-shape discrimination of scintillator waveforms (ES vs NS)"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "numpy",
+    "torch",
+    "scikit-learn",
+    "matplotlib",
+]
+
+[project.optional-dependencies]
+viz = ["torchviz"]          # computation-graph rendering (also needs the Graphviz system package)
+notebook = ["jupyterlab", "pandas"]
+dev = ["pytest", "seaborn"]
+
+[project.scripts]
+wfcnn = "waveform_cnn.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

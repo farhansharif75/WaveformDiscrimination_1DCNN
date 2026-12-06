@@ -1,0 +1,10 @@
+__pycache__/
+*.egg-info/
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+# data and run outputs
+data/*.npy
+runs/
+# graphviz intermediates
+assets/network_schematic
