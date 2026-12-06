@@ -1,4 +1,5 @@
 # Refactor notes
+The refactoring of the old repo and the notes presented here were generated with the help of Claude.
 
 ## Where things went
 
