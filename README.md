@@ -79,11 +79,51 @@ assets/                    network sketch / schematic
 checkpoints/               trained weights
 ```
 
+## What's new in the refactored version
+
+The original single-notebook analysis has been restructured into an installable package. The model design,
+architectures, hyperparameters and analysis (reference, `model_1`, `model_2`, `model_3`) are unchanged.
+
+### Added
+- **Installable package** (`waveform_cnn`) with a `pyproject.toml`, replacing code embedded in the notebook.
+- **Command-line tool** `wfcnn` with `train`, `evaluate` and `compare` subcommands.
+- **`Trainer` and `History`** classes that separate training from the model definition.
+- **Checkpoint module** for saving and loading weights, including the original notebook's checkpoint format.
+- **Reproducibility:** a `--seed` option and a `set_seed` helper.
+- **`model.summary()`**, which prints the tensor length after each layer and the parameter count.
+- **`activate_last_hidden` option** for the fully connected head (see "Known behaviour" below).
+- **Model-output histogram per class** (`plot_score_distribution`).
+- **Synthetic data generator** for smoke-testing the pipeline without the real dataset.
+- **Test suite** (26 tests, `pytest`), including a regression test that checks the refactored model against a
+  verbatim copy of the original implementation.
+- **Continuous integration:** a GitHub Actions workflow that runs the tests on every push.
+- **Slimmer notebook:** `notebooks/analysis.ipynb` drives the package instead of containing the code.
+
+### Fixed
+- `'act_fn'` in layer configs was silently ignored; it is now honoured.
+- The model was never moved to the selected device, so GPU training would fail; `Trainer` now handles this.
+- Weight/gradient plots showed per-batch values from the last epoch under an "Epoch" label; they are now true
+  per-epoch values.
+- Training accuracy and AUC were measured with a second forward pass after the weight update; they now come from
+  the training pass itself.
+- Test-set uncertainty re-ran the network 1000 times; predictions are now computed once and then subsampled.
+- seaborn is no longer required, and torchviz is an optional extra.
+
+### Known behaviour
+- With a single entry in `fc_layers_config`, the original code applies no activation or dropout after that layer, so
+  the reference model's head is Linear → Linear → Sigmoid. This is kept as the default so published results stay
+  reproducible; use `build_model("reference", activate_last_hidden=True)` for a conventional head.
+- `model_3` has three fully connected layers (64 → 32 → 16).
+- Architectures were compared on the test set; there is no separate validation split.
+
+See `REFACTOR_NOTES.md` for details, including how old notebook code maps to the new modules.
+
+### Acknowledgements
+The original analysis used ChatGPT as described in the notebook's disclosure. This refactor was carried out with
+the assistance of Claude (Anthropic).
+
 ## Reference
 
 Griffiths, J., Kleinegesse, S., Saunders, D., Taylor, R., & Vacheret, A. (2020). Pulse shape discrimination and exploration
 of scintillation signals using convolutional neural networks. *Machine Learning: Science and Technology*, 1(4), 045006.
 https://doi.org/10.1088/2632-2153/abb781
-
-## Note
-The original repo contained work that I had submitted for an assignment. In the latest commits, I have refactored the old repo using Claude to ensure it follows the best practices for production quality code.
