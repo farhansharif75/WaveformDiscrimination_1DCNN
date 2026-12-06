@@ -84,3 +84,6 @@ checkpoints/               trained weights
 Griffiths, J., Kleinegesse, S., Saunders, D., Taylor, R., & Vacheret, A. (2020). Pulse shape discrimination and exploration
 of scintillation signals using convolutional neural networks. *Machine Learning: Science and Technology*, 1(4), 045006.
 https://doi.org/10.1088/2632-2153/abb781
+
+## Note
+The original repo contained work that I had submitted for an assignment. In the latest commits, I have refactored the old repo with the help of Claude.
